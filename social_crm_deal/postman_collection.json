@@ -1,0 +1,307 @@
+{
+  "info": {
+    "_postman_id": "a93e3d21-4f12-4e89-b5f7-872f91a523b1",
+    "name": "Social CRM Deal API",
+    "description": "Postman Collection for testing Social CRM Deal REST API endpoint `/social_deal/create` with CORS, Authentication, and Validation test cases.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8069",
+      "type": "string"
+    },
+    {
+      "key": "api_key",
+      "value": "demo_secret_key_123456",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. OPTIONS Preflight - Allowed Origin (CORS)",
+      "request": {
+        "method": "OPTIONS",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000",
+            "type": "text"
+          },
+          {
+            "key": "Access-Control-Request-Method",
+            "value": "POST",
+            "type": "text"
+          },
+          {
+            "key": "Access-Control-Request-Headers",
+            "value": "Content-Type, X-API-Key",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/social_deal/create",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "social_deal",
+            "create"
+          ]
+        },
+        "description": "Preflight OPTIONS request from whitelisted origin (http://localhost:3000). Expects HTTP 204 No Content with Access-Control-Allow-Origin header."
+      },
+      "response": []
+    },
+    {
+      "name": "2. OPTIONS Preflight - Disallowed Origin (CORS)",
+      "request": {
+        "method": "OPTIONS",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "https://malicious-site.example.com",
+            "type": "text"
+          },
+          {
+            "key": "Access-Control-Request-Method",
+            "value": "POST",
+            "type": "text"
+          },
+          {
+            "key": "Access-Control-Request-Headers",
+            "value": "Content-Type, X-API-Key",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/social_deal/create",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "social_deal",
+            "create"
+          ]
+        },
+        "description": "Preflight OPTIONS request from non-whitelisted origin. Expects rejection without Access-Control-Allow-Origin header or 403 Forbidden."
+      },
+      "response": []
+    },
+    {
+      "name": "3. POST Create Deal - Happy Path (Facebook with Vietnamese & Emojis)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}",
+            "type": "text"
+          },
+          {
+            "key": "Origin",
+            "value": "https://www.facebook.com",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Khách hàng hỏi gói dịch vụ Premium - Facebook\",\n  \"contact_name\": \"Nguyễn Văn An\",\n  \"email_from\": \"nguyenvanan@example.com\",\n  \"phone\": \"0901234567\",\n  \"x_social_platform\": \"facebook\",\n  \"x_social_profile_name\": \"Nguyen Van An (FB Pro)\",\n  \"x_social_profile_url\": \"https://www.facebook.com/nguyenvanan.profile\",\n  \"x_social_post_url\": \"https://www.facebook.com/saigontrade/posts/101589123456\",\n  \"x_social_page_url\": \"https://www.facebook.com/saigontrade\",\n  \"x_social_post_text\": \"Chào SaigonTrade! Mình quan tâm đến giải pháp Odoo CRM cho doanh nghiệp SME. Vui lòng tư vấn giúp mình bảng giá và lộ trình triển khai nhé! 🚀 Cảm ơn shop rất nhiều! 💼✨\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/social_deal/create",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "social_deal",
+            "create"
+          ]
+        },
+        "description": "Creates a CRM deal from Facebook lead with full social details, Vietnamese text, and emojis. Expects HTTP 201 Created."
+      },
+      "response": []
+    },
+    {
+      "name": "4. POST Create Deal - Happy Path (TikTok with Auto-Generated Name)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}",
+            "type": "text"
+          },
+          {
+            "key": "Origin",
+            "value": "https://www.tiktok.com",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"contact_name\": \"Lê Thị Cúc\",\n  \"email_from\": \"lethicuc@example.vn\",\n  \"phone\": \"0988765432\",\n  \"x_social_platform\": \"tiktok\",\n  \"x_social_profile_name\": \"cucle_official\",\n  \"x_social_profile_url\": \"https://www.tiktok.com/@cucle_official\",\n  \"x_social_post_url\": \"https://www.tiktok.com/@saigontrade/video/7234567890123\",\n  \"x_social_page_url\": \"https://www.tiktok.com/@saigontrade\",\n  \"x_social_post_text\": \"Video hướng dẫn chi tiết quá ạ! Cho mình hỏi chi phí tích hợp mạng xã hội vào CRM là bao nhiêu? 🎉\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/social_deal/create",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "social_deal",
+            "create"
+          ]
+        },
+        "description": "Tests automatic deal name fallback when 'name' is omitted in payload: 'Social Deal - cucle_official (tiktok)'."
+      },
+      "response": []
+    },
+    {
+      "name": "5. POST Create Deal - Missing API Key (401 Unauthorized)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"contact_name\": \"Vô Danh\",\n  \"x_social_platform\": \"facebook\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/social_deal/create",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "social_deal",
+            "create"
+          ]
+        },
+        "description": "Verifies that request without X-API-Key header returns HTTP 401 Unauthorized."
+      },
+      "response": []
+    },
+    {
+      "name": "6. POST Create Deal - Invalid API Key (401 Unauthorized)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-API-Key",
+            "value": "invalid_or_wrong_secret_key",
+            "type": "text"
+          },
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"contact_name\": \"Test Invalid Key\",\n  \"x_social_platform\": \"facebook\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/social_deal/create",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "social_deal",
+            "create"
+          ]
+        },
+        "description": "Verifies that request with wrong X-API-Key header returns HTTP 401 Unauthorized."
+      },
+      "response": []
+    },
+    {
+      "name": "7. POST Create Deal - Invalid JSON Payload (400 Bad Request)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}",
+            "type": "text"
+          },
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ malformed_json: true, }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/social_deal/create",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "social_deal",
+            "create"
+          ]
+        },
+        "description": "Verifies that malformed JSON payload returns HTTP 400 Bad Request."
+      },
+      "response": []
+    }
+  ]
+}
